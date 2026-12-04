@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="三分钟看懂一个京剧舞台瞬间：锣鼓、唱腔、人物、动静四个切口。">
+<title>三分钟入门｜戏境重读</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/first-read.css">
+<link rel="stylesheet" href="css/interactive.css"></head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-top">
+  <div class="container site-top-inner">
+    <a class="brand" href="index.html">戏境<em>重读</em><small>看懂第一场京剧</small></a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="index.html" data-i18n="nav_home">首页</a></li>
+        <li><a href="first-read.html" aria-current="page" data-i18n="nav_first">三分钟入门</a></li>
+        <li><a href="library.html" data-i18n="nav_lib">剧目手册</a></li>
+        <li><a href="chapters/origin.html" data-i18n="nav_ch">京剧六章</a></li>
+        <li><a href="workshop.html" data-i18n="nav_ws">问答工坊</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <div class="page-head">
+    <div class="chapter-tag"><b>路一</b>约 3 分钟</div>
+    <h1>三分钟，看懂一个舞台瞬间</h1>
+    <p class="lead">不看整场戏，不背术语。挑一个切口，读一段"看什么"，做一道自测——三分钟后你对京剧的感觉就会不一样。</p>
+  </div>
+
+  <nav class="steps" aria-label="入门步骤">
+    <ol>
+      <li><a href="#pick">① 挑一个切口</a></li>
+      <li><a href="#read">② 看什么</a></li>
+      <li><a href="#quiz">③ 自测一下</a></li>
+      <li><a href="#more">④ 继续走</a></li>
+    </ol>
+  </nav>
+
+  <section id="pick" class="section">
+    <div class="section-head"><span class="no">①</span><h2>挑一个切口</h2></div>
+    <p class="section-note">四个切口对应看戏时最先被吸引的四种东西。选你现在最好奇的。</p>
+    <div class="grid cols-2" id="cut-cards">
+      <button class="cut-card on" data-cut="percussion" type="button">
+        <span class="cut-no">切口 A</span>
+        <h3>锣鼓</h3>
+        <p>开场那一阵锣鼓到底在干什么？先听懂舞台的"提示音"。</p>
+      </button>
+      <button class="cut-card" data-cut="vocal" type="button">
+        <span class="cut-no">切口 B</span>
+        <h3>唱腔</h3>
+        <p>听不懂词没关系——声音本身的轻重快慢就是情绪。</p>
+      </button>
+      <button class="cut-card" data-cut="figure" type="button">
+        <span class="cut-no">切口 C</span>
+        <h3>人物</h3>
+        <p>还没开口的人物，靠站姿、眼神、装束已经在"说话"。</p>
+      </button>
+      <button class="cut-card" data-cut="motion" type="button">
+        <span class="cut-no">切口 D</span>
+        <h3>动静</h3>
+        <p>为什么打完一套突然停住？那一停叫亮相，是给你看的。</p>
+      </button>
+    </div>
+  
+    <div class="progress-dots" id="cut-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+  <section id="read" class="section read-band">
+    <div class="section-head"><span class="no">②</span><h2>看什么</h2></div>
+    <div class="read-grid">
+      <figure class="read-visual">
+        <img id="cut-image" src="images/stage-muguiying.png" alt="穆桂英数字造型在戏台上亮相">
+        <figcaption id="cut-cap"><span id="cut-cap-text">刀马旦的亮相：靠旗、帅盔与身段的方向感</span></figcaption>
+      </figure>
+      <div class="read-body">
+        <h3 id="cut-title">锣鼓：舞台的提示音</h3>
+        <p id="cut-plain">京剧的打击乐（武场）先替舞台建立速度和气势。人物出场前的锣鼓在告诉你"谁要来了"，节奏变化提示"重点在变"。</p>
+        <div class="evidence" id="cut-evidence"><span id="cut-ev-text">锣鼓与动作、场面转换、人物出场配合使用。</span>
+          <span class="src" id="cut-src">依据：中国非遗网京剧条目（ihchina-jingju / accompaniment）</span></div>
+        <p class="read-hint" id="cut-hint">进剧场时听到这段，别急着翻手机——那是戏开场前给你的邀请。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="section">
+    <div class="section-head"><span class="no">③</span><h2>自测一下</h2></div>
+    <p class="section-note">一道题，确认你抓到这个切口的门道（没有对错，只有"有没有注意到"）。</p>
+    <div class="card quiz-card">
+      <p class="quiz-q" id="quiz-q">开场锣鼓最值得先听什么？</p>
+      <div class="quiz-opts" id="quiz-opts">
+        <button type="button" data-ok="1">节奏怎样建立气势</button>
+        <button type="button">音量是否始终一样</button>
+        <button type="button">演员说了多少字</button>
+      </div>
+      <p class="quiz-result" id="quiz-result" role="status"></p>
+    </div>
+  </section>
+
+  <section id="more" class="section">
+    <div class="section-head"><span class="no">④</span><h2>继续走</h2></div>
+    <div class="grid cols-3">
+      <a class="route-card" href="chapters/sound.html"><span class="route-no">深入</span><h3>声腔与锣鼓</h3><p>去"肆·声腔"把耳朵的门道补全。</p><span class="route-go">去第四章 →</span></a>
+      <a class="route-card" href="library.html"><span class="route-no">实用</span><h3>翻剧目手册</h3><p>今晚要看哪出戏？先做三分钟功课。</p><span class="route-go">翻手册 →</span></a>
+      <a class="route-card" href="workshop.html"><span class="route-no">提问</span><h3>问答工坊</h3><p>把好奇变成问题，每个回答有出处。</p><span class="route-go">去提问 →</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container">戏境重读 ｜ 三分钟入门 ｜ 内容为项目原创事实摘要，逐条标注来源</div>
+</footer>
+<script src="js/first-read.js" defer></script>
+<script src="js/interactive.js" defer></script>
+</body>
+</html>

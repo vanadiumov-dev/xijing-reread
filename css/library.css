@@ -1,0 +1,44 @@
+/* 剧目手册 */
+.play-card{margin:30px 0;background:#fffdf8;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px;position:relative}
+.play-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:16px}
+.play-no{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.play-head h2{font-size:clamp(22px,3vw,30px)}
+.play-kind{margin:0;color:var(--ink-3);font-size:13px}
+.play-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:24px}
+.play-grid h3{font-size:16.5px;margin:14px 0 6px}
+.play-side figure img{border:1px solid var(--gold);border-radius:8px}
+.play-side figcaption{font-size:12px;color:var(--ink-3);margin-top:6px}
+.play-side .evidence{margin:12px 0}
+.note-card{margin-top:26px;background:#fdfaf1}
+
+/* 剧目切换胶囊 */
+.play-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
+.play-tab{padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink-2);transition:border-color .25s,transform .25s,background .25s,color .25s;position:relative;overflow:hidden}
+.play-tab:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+.play-tab.on{background:#fdf6ef;border-color:var(--vermilion);color:var(--vermilion-2);font-weight:700}
+
+/* 看点清单：可勾选 */
+.watch-box{margin-top:6px}
+.watch-list{list-style:none;padding:0;margin:6px 0 0}
+.watch-list li{position:relative;padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:9px;margin-bottom:9px;background:#fff;cursor:pointer;transition:border-color .2s,transform .2s,background .25s,opacity .25s;font-size:14px;user-select:none}
+.watch-list li::before{content:"";position:absolute;left:13px;top:50%;margin-top:-9px;width:17px;height:17px;border:1.6px solid var(--gold);border-radius:4px;transition:background .2s,border-color .2s}
+.watch-list li:hover{border-color:var(--gold);transform:translateX(3px)}
+.watch-list li:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.watch-list li.done{background:#f2f7f0;border-color:var(--green);opacity:.88}
+.watch-list li.done::before{background:var(--green);border-color:var(--green)}
+.watch-list li.done::after{content:"✓";position:absolute;left:16px;top:50%;margin-top:-9px;color:#fff;font-size:12px;font-weight:800}
+
+/* 勾选进度 */
+.watch-track{display:flex;align-items:center;gap:10px;margin-top:2px}
+.watch-track .watch-bar{display:block;height:6px;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--vermilion));transition:width .45s cubic-bezier(.3,1,.4,1)}
+.watch-track::after{content:attr(data-done);font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+
+/* 看毕印章 */
+.read-seal{position:absolute;top:18px;right:22px;width:66px;height:66px;border:2.5px solid var(--vermilion);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--vermilion);font-weight:800;letter-spacing:.12em;font-size:19px;transform:rotate(-14deg) scale(.4);opacity:0;pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,1.5,.4,1);z-index:2}
+.read-seal::after{content:"";position:absolute;inset:4px;border:1px solid var(--vermilion);border-radius:50%;opacity:.55}
+.read-seal.shown{opacity:1;transform:rotate(-14deg) scale(1)}
+
+@media (max-width:860px){
+  .play-grid{grid-template-columns:1fr}
+  .read-seal{top:10px;right:12px;width:56px;height:56px;font-size:16px}
+}

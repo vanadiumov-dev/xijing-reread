@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime data & private config (stay outside repo by design, safety net here)
+.runtime/
+.private-config/
+*.env
+.env
+
+# Local artifacts
+*.log
+*.tmp
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store/

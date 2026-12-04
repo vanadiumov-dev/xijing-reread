@@ -1,0 +1,61 @@
+/* 工坊页 */
+.stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:14px 0}
+.stage-fig img{border:1px solid var(--gold);border-radius:8px;transition:transform .35s cubic-bezier(.22,.8,.32,1)}
+.stage-fig:hover img{transform:scale(1.04) rotate(.4deg)}
+.stage-fig figcaption{font-size:13px;color:var(--ink-2);margin-top:8px}
+.stage-band{margin:20px 0}
+
+.qa-band-card{margin:20px 0}
+/* 翻面问答卡 */
+.flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.flip{perspective:1100px;min-height:236px;cursor:pointer;border-radius:12px}
+.flip:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.flip-inner{position:relative;width:100%;height:100%;min-height:236px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.35,.15,.25,1)}
+.flip.on .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--line);border-radius:12px;background:#fffdf8;padding:20px 22px;box-shadow:var(--shadow)}
+.flip-face.front{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.flip-face.front .qa-q{font-size:16.5px;line-height:1.65;margin:0}
+.flip-face.back{transform:rotateY(180deg);background:#fbf7ee;border-color:var(--gold);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:auto}
+.flip-face.back .qa-a{margin:0;font-size:14px;line-height:1.7}
+.flip-hint{position:absolute;right:14px;bottom:11px;font-size:19px;color:var(--gold);opacity:.85;animation:spin-hint 3.2s ease-in-out infinite}
+@keyframes spin-hint{0%,100%{transform:rotate(0)}55%{transform:rotate(360deg)}}
+
+.qa-turn{border-left:3px solid var(--gold);padding:10px 16px;margin:14px 0;background:#fbf7ee;border-radius:0 8px 8px 0}
+.qa-q{font-weight:700;color:var(--vermilion-2);margin:0 0 6px}
+.qa-a{margin:0 0 6px;font-size:14.5px}
+.qa-cite{margin:0;font-size:12.5px;color:var(--ink-3)}
+.qa-live{margin-top:22px;padding:18px;background:var(--paper-2);border-radius:var(--radius);border:1px solid var(--line)}
+.qa-live h3{margin:0 0 6px;font-size:16px}
+.qa-status{font-size:13.5px;color:var(--ink-3);margin:0 0 10px;min-height:1.4em}
+.qa-form{display:flex;gap:10px;align-items:flex-end}
+.qa-form textarea{flex:1;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:14px;resize:vertical;transition:border-color .25s}
+.qa-form textarea:focus{border-color:var(--gold);outline:none}
+.qa-answer{margin-top:14px;font-size:14.5px}
+.qa-answer .ok{background:#fdf6ef;border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+.qa-answer .cites{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.qa-note{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 检索中：按钮 spinner 与答案区跳动点 */
+.btn.loading{pointer-events:none;opacity:.92}
+.btn .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;vertical-align:-2px;margin-right:7px;animation:btn-rot .7s linear infinite}
+@keyframes btn-rot{to{transform:rotate(360deg)}}
+.dots-bounce{display:inline-flex;gap:6px;align-items:center;padding:4px 2px}
+.dots-bounce i{width:7px;height:7px;border-radius:50%;background:var(--vermilion);animation:dot-b 1s ease-in-out infinite}
+.dots-bounce i:nth-child(2){animation-delay:.15s}
+.dots-bounce i:nth-child(3){animation-delay:.3s}
+@keyframes dot-b{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+
+.agent-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:14px 0;padding:0;counter-reset:ag}
+.agent-steps li{display:flex;flex-direction:column;gap:4px;background:#fbf7ee;border:1px solid var(--line);border-radius:8px;padding:14px;transition:transform .25s,box-shadow .25s}
+.agent-steps li:hover{transform:translateY(-3px)}
+.agent-steps strong{color:var(--vermilion-2)}
+.agent-steps span{font-size:12.5px;color:var(--ink-2)}
+.agent-rule{margin-top:10px;padding:10px 14px;background:#fdf6ef;border:1px dashed var(--gold);border-radius:8px;font-size:13.5px;color:var(--vermilion-2)}
+
+@media (max-width:860px){
+  .stage-grid,.agent-steps{grid-template-columns:1fr 1fr}
+  .flip-grid{grid-template-columns:1fr}
+  .qa-form{flex-direction:column;align-items:stretch}
+}
+@media (max-width:560px){.stage-grid,.agent-steps{grid-template-columns:1fr}}

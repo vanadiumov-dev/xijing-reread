@@ -1,0 +1,99 @@
+/* ============================================================
+   戏境重读 · 全局交互框架（全新编写）
+   1) i18n 中英文切换  2) 页面过渡动画  3) 按钮反馈  4) 滚动浮现
+   ============================================================ */
+
+/* ---------- 1) 语言系统 ---------- */
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:0;
+  border:1.5px solid var(--gold);border-radius:999px;overflow:hidden;
+  font-size:12.5px;font-weight:700;line-height:1;margin-left:8px;
+  user-select:none;flex:none;
+}
+.lang-toggle button{
+  border:none;background:transparent;color:var(--ink-3);
+  padding:7px 13px;cursor:pointer;transition:all .25s;font:inherit;
+}
+.lang-toggle button.on{background:var(--vermilion);color:#fff}
+.lang-toggle button:not(.on):hover{background:var(--paper-2)}
+/* 双语显隐：data-i18n 的文本由 JS 直接替换，不需要隐藏；
+   静态双语文本对用 .zh-only / .en-only，按元素默认 display 恢复 */
+html[lang-state="en"] .zh-only{display:none}
+html:not([lang-state="en"]) .en-only{display:none}
+html[lang-state="en"] .en-only{display:revert}
+
+/* ---------- 2) 页面进入过渡 ---------- */
+@keyframes page-in{
+  0%{opacity:0;transform:translateY(14px)}
+  100%{opacity:1;transform:none}
+}
+.page-anim{animation:page-in .5s cubic-bezier(.22,.8,.32,1) both}
+.stagger>*{animation:page-in .55s cubic-bezier(.22,.8,.32,1) both}
+.stagger>*:nth-child(1){animation-delay:.05s}
+.stagger>*:nth-child(2){animation-delay:.13s}
+.stagger>*:nth-child(3){animation-delay:.21s}
+.stagger>*:nth-child(4){animation-delay:.29s}
+.stagger>*:nth-child(5){animation-delay:.37s}
+.stagger>*:nth-child(6){animation-delay:.45s}
+
+/* ---------- 3) 按钮与卡片反馈 ---------- */
+.btn{position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.btn::after{
+  content:"";position:absolute;inset:0;background:rgba(255,255,255,.35);
+  transform:translateX(-130%) skewX(-18deg);transition:transform .5s;
+}
+.btn:hover::after{transform:translateX(130%) skewX(-18deg)}
+.btn:active{transform:scale(.96)}
+.btn.ghost:active{transform:scale(.96)}
+
+.card,.route-card,.cut-card,.play-card{transition:transform .2s cubic-bezier(.22,.8,.32,1),box-shadow .2s}
+.card:hover,.route-card:hover,.cut-card:hover{transform:translateY(-4px)}
+
+/* 通用点击涟漪 */
+.ripple{
+  position:absolute;border-radius:50%;background:rgba(157,41,50,.28);
+  transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none;
+}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+button{position:relative;overflow:hidden}
+
+/* ---------- 4) 滚动浮现 ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 5) 趣味小动效 ---------- */
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.breathe{animation:breathe 4.5s ease-in-out infinite}
+@keyframes drift{
+  0%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-7px) rotate(1.2deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+.drift{animation:drift 5.5s ease-in-out infinite}
+@keyframes stamp-in{
+  0%{transform:scale(1.6) rotate(-14deg);opacity:0}
+  70%{transform:scale(.92) rotate(-6deg);opacity:1}
+  100%{transform:scale(1) rotate(-6deg);opacity:1}
+}
+.stamp-pop{animation:stamp-in .45s cubic-bezier(.2,.9,.3,1.4) both}
+
+/* ---------- 6) 切换开关时的过渡 ---------- */
+.fade-swap{animation:fade-swap .3s ease}
+@keyframes fade-swap{from{opacity:.1;transform:translateX(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 7) 反馈提示条 ---------- */
+.flash{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;
+  font-size:13.5px;opacity:0;transition:all .35s;z-index:99;pointer-events:none}
+.flash.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 8) 进度点（趣味） ---------- */
+.progress-dots{display:flex;gap:6px;align-items:center}
+.progress-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}
+.progress-dots i.on{background:var(--vermilion);transform:scale(1.25)}
+
+/* ---------- 无障碍：减少动效 ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
